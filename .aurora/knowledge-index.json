@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "source_repo": "qgia-knowledge-spine",
-  "generated_at": "2026-12-23T01:33:02.816595+00:00",
+  "generated_at": "2026-12-23T01:35:44.543170+00:00",
   "documents": [
     {
       "id": "qgia-spine:01_forecasting_methodologies",
@@ -108,7 +108,7 @@
       "path": "methods/qgia-runtime-one-pager.md",
       "checksum": "4712bae35a51e0a8",
       "word_count": 1945,
-      "last_modified": "2026-12-23T01:33:02+00:00",
+      "last_modified": "2026-12-23T01:35:13Z",
       "tags": [
         "1-identity-initialization",
         "2-pre-response-checklist-run-before-every-output",
