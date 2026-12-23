@@ -45,8 +45,12 @@ class KnowledgeContractTests(unittest.TestCase):
             documents["methods/iran-regime-dirichlet-template.md"]["domain"],
             "method",
         )
+        self.assertEqual(
+            documents["methods/qgia-runtime-one-pager.md"]["domain"],
+            "method",
+        )
         self.assertIn("T", documents["01_forecasting_methodologies.md"]["last_modified"])
-        self.assertEqual(len(index["documents"]), 7)
+        self.assertEqual(len(index["documents"]), 8)
 
     def test_bootstrap_forecast_ledger_allows_empty_history(self) -> None:
         failures = knowledge_contract.validate_forecast_ledger(REPO_ROOT)
