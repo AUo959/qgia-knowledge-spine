@@ -125,6 +125,9 @@ python3 scripts/score_forecasts.py due             # closed windows with no outc
 python3 scripts/score_forecasts.py report --write  # rebuild the calibration report
 ```
 
+Every Monday, `.github/workflows/forecast-due-check.yml` opens one `forecast-due`
+issue for each forecast whose window has closed with no outcome.
+
 Outcomes are recorded in the library first. The scorer never edits a forecast.
 Current state: the first outcomes were adjudicated on 2026-12-27. The sample is
 far too small to support any accuracy claim or to rebase priors.

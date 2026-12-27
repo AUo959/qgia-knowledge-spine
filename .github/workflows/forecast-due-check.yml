@@ -1,0 +1,59 @@
+name: "Forecast Due Check"
+
+# Opens one issue for each forecast whose window has closed with no outcome.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 12 * * 1'
+
+permissions: {}
+
+concurrency:
+  group: forecast-due-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Open issues for due forecasts
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout spine
+        uses: actions/checkout@v4.2.2
+        with:
+          path: spine
+          persist-credentials: false
+
+      - name: Checkout outcome ledger
+        uses: actions/checkout@v4.2.2
+        with:
+          repository: AUo959/qgia-knowledge-library
+          path: library
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5.6.0
+        with:
+          python-version: '3.12'
+
+      - name: Open an issue for each due forecast
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 spine/scripts/open_due_issues.py --outcomes library/data/truth/outcome-ledger.jsonl
+
+  keep-schedule:
+    # GitHub turns off schedules in public repositories after 60 days without
+    # activity, and this repository has had longer gaps. Enabling the workflow
+    # again each week restarts that clock.
+    name: Keep the schedule enabled
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Enable this workflow again
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/forecast-due-check.yml/enable"
