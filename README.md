@@ -112,15 +112,22 @@ Contains methodological frameworks and theoretical foundations. Specific threat 
 
 The spine is authoritative for the following machine-readable artifacts:
 
-- `data/forecasts/forecast-ledger.jsonl` - append-only forecast issuance and revision history
+- `data/forecast-ledger.jsonl` - issued forecasts, append-only; this is the ledger in use
+- `data/forecasts/forecast-ledger.jsonl` - reserved for contract-format forecast records; still empty
 - `data/priors/prior-table.json` - versioned prior and base-rate table
 - `data/calibration/calibration-report.json` - scored performance and calibration surface
 - `policies/resolution-policy.md` - resolution semantics consumed by outcome adjudication
 
-Current state: bootstrap. The artifacts are present and validated in this repo.
-The sibling `qgia-knowledge-library` repo has adopted the matching
-evidence/outcome ledgers, but the cross-repo learning loop still contains no
-appended forecast or outcome history.
+To score forecasts, clone `qgia-knowledge-library` beside this repo, then run:
+
+```bash
+python3 scripts/score_forecasts.py due             # closed windows with no outcome yet
+python3 scripts/score_forecasts.py report --write  # rebuild the calibration report
+```
+
+Outcomes are recorded in the library first. The scorer never edits a forecast.
+Current state: the first outcomes were adjudicated on 2026-12-27. The sample is
+far too small to support any accuracy claim or to rebase priors.
 
 ## Contributing
 

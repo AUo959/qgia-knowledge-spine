@@ -48,6 +48,17 @@ provenance and no substantial contradictory evidence is known.
   an observation gap
 - If ambiguity remains material, use `ambiguous` rather than forcing a binary outcome
 
+## Forecast Identifiers and Deadlines
+
+Rows in `data/forecast-ledger.jsonl` carry no `forecast_id`, and issued rows are
+never edited to add one. Outcome records use this derived form:
+
+`qgia.forecast.<scenario_id>.<row timestamp as YYYYMMDDTHHMMSSZ>`
+
+The window opens at the row `timestamp`. It closes after the last number in
+`window`, in days (`d`) or calendar months (`m`). `scripts/score_forecasts.py`
+applies both rules, and its `due` command lists closed windows with no outcome.
+
 ## Ambiguity Handling
 
 Use `ambiguous` when:
@@ -64,6 +75,7 @@ policy revision narrows the handling rule.
 
 - Do not overwrite an existing outcome adjudication in place
 - Any changed adjudication requires a new outcome record or explicit superseding record
+- When a forecast has several outcome records, the last one in the ledger is current
 - Prior rebasing and calibration updates must reference the outcome records they used
 - Curated corpus updates may summarize resolved lessons, but they may not replace the machine-readable outcome lineage
 
