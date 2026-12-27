@@ -60,8 +60,8 @@ occurs and the other three do not.
    - The evidence describes the change as led by pragmatists, or as a negotiated
      power-sharing deal that includes them.
 4. **H1, hardline survival.** None of the above. At the close the Islamic
-   Republic governs, under one recognised Supreme Leader or a functioning
-   interim council.
+   Republic governs, under one recognised Supreme Leader, a functioning interim
+   council, or a vacancy that has lasted less than 30 days.
 
 ## Readings chosen
 
@@ -85,8 +85,7 @@ occurs and the other three do not.
 - Record all four as `ambiguous` if reliable sources still disagree on the
   deciding test, or if the Islamic Republic ends in a way none of these
   scenarios describes, such as foreign occupation or a coup without an uprising.
-- Do not record any of the four before the window closes, except that H3 may
-  settle the whole set early once it is met.
+- Do not record any of the four before the window closes.
 
 ## Changing this document
 
