@@ -11,7 +11,7 @@
 
 ### Operational Relevance
 
-Bayesian frameworks provide the mathematical foundation for QGIA's belief updating protocols, enabling analysts to systematically revise probability estimates as new intelligence arrives. Hierarchical Bayesian modeling (HBM) captures multi-level uncertainties across the intelligence cycle—from sensor reliability to analytic judgments—delivering quantified confidence metrics essential for 84.7% forecast accuracy.
+Bayesian frameworks provide the mathematical foundation for QGIA's belief updating protocols, enabling analysts to systematically revise probability estimates as new intelligence arrives. Hierarchical Bayesian modeling (HBM) captures multi-level uncertainties across the intelligence cycle—from sensor reliability to analytic judgments—delivering quantified confidence metrics for its forecasts.
 
 **Key Capabilities**:
 - Systematic belief revision via Bayes' theorem with likelihood ratio updates

@@ -74,9 +74,7 @@ Tier 4: Functional Domains (What capabilities matter)
 ## Validation Framework
 
 ### Accuracy Metrics
-- **12-month forecasts**: 84.7% accuracy (QGIA standard)
-- **Early warning**: 127-day average lead time
-- **Mission success**: 93% rate for crisis prediction
+- **12-month forecasts**, **early warning** and **mission success**: no measured figure yet; see the README's Forecast Record
 
 ### Calibration Standards
 - Confidence intervals: 0.00-1.00 scale
@@ -131,7 +129,7 @@ Tier 4: Functional Domains (What capabilities matter)
 ### Current State (v1.0.0)
 - 24 core documents establishing knowledge spine
 - Integration with QGIA v4.0.0 / OSIQP v4.2.1
-- Validated against 84.7% 12-month accuracy standard
+- Forecast accuracy not yet validated; see the README's Forecast Record
 
 ### Planned Evolution (v1.1.0 - v2.0.0)
 - Machine learning model documentation

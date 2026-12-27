@@ -12,7 +12,7 @@
 
 ### Operational Relevance
 
-Forecasting methodologies form the analytical backbone of QGIA's 84.7% accuracy for 12-month geopolitical forecasts. This document consolidates superforecasting principles, probabilistic aggregation techniques, and calibration methods validated through Philip Tetlock's Good Judgment Project and operationalized within QGIA's quantum-enhanced framework.
+Forecasting methodologies form the analytical backbone of QGIA's 12-month geopolitical forecasts. This document consolidates superforecasting principles, probabilistic aggregation techniques, and calibration methods validated through Philip Tetlock's Good Judgment Project and operationalized within QGIA's quantum-enhanced framework.
 
 **Key Capabilities**:
 - Systematic probability estimation with quantified confidence (0.00-1.00 scale)
@@ -21,7 +21,7 @@ Forecasting methodologies form the analytical backbone of QGIA's 84.7% accuracy 
 - Integration with OSIQP v4.2.1 for 94.7% sentiment analysis accuracy at <50ms latency
 
 ### Critical Intelligence Applications
-1. **Crisis Early Warning**: 127-day average lead time through temporal decomposition
+1. **Crisis Early Warning**: Longer lead time through temporal decomposition
 2. **Scenario Probability Weighting**: QSFE quantum superposition modeling
 3. **Confidence Validation**: Real-time calibration against 500TB daily intelligence stream
 4. **Policy Impact Assessment**: Bayesian belief updating for intervention forecasts
@@ -224,7 +224,7 @@ Where:
 - **BS 0.20-0.25**: Average (general expert)
 - **BS > 0.25**: Poor (needs retraining)
 
-**QGIA Benchmark**: 84.7% accuracy = BS ≈ 0.13 for 12-month forecasts.
+**QGIA Benchmark**: Not established. Too few forecasts have been scored; see the [Forecast Record](README.md#forecast-record).
 
 ### 2.1b Log Score Metric (Primary for Tail Events)
 
@@ -482,7 +482,7 @@ Where:
 **Integration with Forecasting**:
 - Multi-horizon forecasts updated based on TCA phase predictions
 - Early warning threshold: When TCA detects transition toward conflict state with >40% probability
-- Average lead time: 127 days before major escalation events
+- Average lead time before major escalation events: not measured
 
 ---
 
@@ -569,7 +569,7 @@ $$w_{LLM} = \frac{\exp(-\beta \times BS_{LLM}^{category})}{\exp(-\beta \times BS
 
 ### 5.4 External Validation Protocol (Transparency and Credibility)
 
-**Challenge**: 84.7% accuracy claim based on internal validation only. No external audit pathway.
+**Challenge**: An earlier 84.7% accuracy claim had no scored record behind it, and there is no external audit pathway.
 
 **QGIA External Validation Framework** (Classified Methodology, Unclassified Oversight):
 
@@ -707,7 +707,7 @@ $$P_{updated} = P_{prior} + (P_{posterior} - P_{prior}) \times \text{Reliability
 
 ### 7.1 Priority Intelligence Requirements (PIRs)
 
-To maintain 84.7% forecast accuracy, QGIA requires continuous collection on:
+To support its forecasts, QGIA requires continuous collection on:
 
 **SIGINT Priorities**:
 - Leadership communications on policy intentions
@@ -788,7 +788,7 @@ To maintain 84.7% forecast accuracy, QGIA requires continuous collection on:
 
 13. QGIA Internal Document. (2025). "Quantum Superposition Forecasting Engine (QSFE) Mathematical Foundations." Classification: TS/SCI.
 
-14. QGIA Internal Document. (2026). "Validation Report: 84.7% Accuracy Across 12-Month Forecast Horizon." Classification: SECRET.
+14. QGIA Internal Document. (2026). "Validation Report: 84.7% Accuracy Across 12-Month Forecast Horizon." Simulated citation: no such report is held in the QGIA repositories, and its figure is unsupported.
 
 ### AI-Assisted Forecasting
 
