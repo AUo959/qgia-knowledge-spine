@@ -62,12 +62,11 @@ class KnowledgeContractTests(unittest.TestCase):
         self.assertEqual(payload["producer"], "qgia-knowledge-spine")
         self.assertEqual(payload["priors"], [])
 
-    def test_bootstrap_calibration_report_declares_no_scored_history(self) -> None:
+    def test_calibration_report_is_valid_and_names_its_outcomes(self) -> None:
+        self.assertEqual(knowledge_contract.validate_calibration_report(REPO_ROOT), [])
         payload = knowledge_contract.load_json(REPO_ROOT / "data/calibration/calibration-report.json")
-        self.assertEqual(payload["artifact_type"], "calibration_report")
-        self.assertEqual(payload["summary"]["resolved_forecast_count"], 0)
-        self.assertIsNone(payload["summary"]["team_brier_score"])
-        self.assertIsNone(payload["summary"]["expected_calibration_error"])
+        scored = [line for line in payload["recommendations"] if line.startswith("Scored: qgia.outcome.")]
+        self.assertEqual(len(scored), payload["summary"]["resolved_forecast_count"])
 
     def test_validate_repo_contract_passes(self) -> None:
         failures = knowledge_contract.validate_repo_contract(REPO_ROOT)

@@ -1,22 +1,35 @@
 {
   "schema_version": 1,
   "artifact_type": "calibration_report",
-  "report_id": "qgia.calibration.bootstrap.2026-04-18",
-  "generated_at": "2026-04-18T18:12:00Z",
+  "report_id": "qgia.calibration.2026-12-27",
+  "generated_at": "2026-12-27T15:49:38Z",
   "producer": "qgia-knowledge-spine",
   "sample_window": {
-    "start": "2026-04-18T18:12:00Z",
-    "end": "2026-04-18T18:12:00Z"
+    "start": "2026-06-08T15:33:00Z",
+    "end": "2026-09-06T15:33:00Z"
   },
   "summary": {
-    "resolved_forecast_count": 0,
-    "team_brier_score": null,
-    "team_brier_skill_score": null,
-    "expected_calibration_error": null
+    "resolved_forecast_count": 1,
+    "team_brier_score": 0.1521,
+    "team_brier_skill_score": 0.3916,
+    "expected_calibration_error": 0.39
   },
-  "slices": [],
+  "slices": [
+    {
+      "slice_id": "Ukraine.0-90d",
+      "domain": "Ukraine",
+      "horizon_bucket": "0-90d",
+      "resolved_forecast_count": 1,
+      "brier_score": 0.1521,
+      "expected_calibration_error": 0.39,
+      "overconfidence_index": -0.39
+    }
+  ],
   "adjustments": [],
   "recommendations": [
-    "Bootstrap state: no resolved forecasts have been scored yet."
+    "Scored: qgia.outcome.UKR_FRONTLINE_RUS_ADVANCE_DONBAS_90D.20260608T153300Z at p=0.61, occurred, Brier 0.1521.",
+    "Excluded from Brier: qgia.outcome.VEN_STABILITY_MADURO_SUCCESSOR_CONSOLIDATES_180D.20260608T153300Z, ambiguous.",
+    "Skill compares with always forecasting 50% (Brier 0.25), floored at -1.",
+    "Sample of 1: too small to judge calibration or rebase priors."
   ]
 }
