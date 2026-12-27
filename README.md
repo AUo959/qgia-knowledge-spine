@@ -146,7 +146,8 @@ four outcomes were settled, so they are not evidence of skill.
 
 Earlier versions of this page stated 84.7% accuracy for 12-month forecasts and a 127-day warning lead time. The 84.7%
 figure has been here since the repository was created (2026-02-15). A later ORIONCORE specification attributes it
-to "721 predictions, 611 correct", but no record of those predictions has been found in the Aurora repositories.
+to "721 predictions, 611 correct", but no record of those predictions has been found in the Aurora repositories, so its
+source is unknown.
 
 ## Contributing
 

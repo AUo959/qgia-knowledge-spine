@@ -788,7 +788,7 @@ To support its forecasts, QGIA requires continuous collection on:
 
 13. QGIA Internal Document. (2025). "Quantum Superposition Forecasting Engine (QSFE) Mathematical Foundations." Classification: TS/SCI.
 
-14. QGIA Internal Document. (2026). "Validation Report: 84.7% Accuracy Across 12-Month Forecast Horizon." Simulated citation: no such report is held in the QGIA repositories, and its figure is unsupported.
+14. QGIA Internal Document. (2026). "Validation Report: 84.7% Accuracy Across 12-Month Forecast Horizon." No such report is held in the QGIA repositories, and the source of its figure is unknown.
 
 ### AI-Assisted Forecasting
 
