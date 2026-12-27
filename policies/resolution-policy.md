@@ -20,6 +20,15 @@ This policy governs:
 
 It does not define source collection tradecraft or corpus promotion rules.
 
+## Forecast-Specific Criteria
+
+Where a forecast did not say what would count, dated criteria may be added
+before its window closes. They must be marked as added after issue, and they
+never change the issued wording or probability.
+
+- `policies/iran-regime-2026-06-08-resolution-criteria.md`: the four Iran regime
+  forecasts closing 2027-06-08
+
 ## Outcome States
 
 - `occurred`: the forecasted event happened within the declared resolution window
