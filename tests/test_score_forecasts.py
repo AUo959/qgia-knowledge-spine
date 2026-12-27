@@ -44,8 +44,9 @@ class ScoreForecastsTests(unittest.TestCase):
         self.forecasts = sf.load_forecasts()
 
     def report(self, *outcomes: Dict[str, Any]) -> Dict[str, Any]:
-        current = sf.current_outcomes(list(outcomes), self.forecasts)
-        return sf.build_report(self.forecasts, current, sf.parse_time("2027-07-01T00:00:00Z"))
+        as_of = sf.parse_time("2027-07-01T00:00:00Z")
+        current = sf.current_outcomes(list(outcomes), self.forecasts, as_of)
+        return sf.build_report(self.forecasts, current, as_of)
 
     def test_deadlines_of_the_issued_forecasts(self) -> None:
         self.assertEqual(sf.format_time(self.forecasts[DONBAS]["deadline"]), "2026-09-06T15:33:00Z")
@@ -91,6 +92,16 @@ class ScoreForecastsTests(unittest.TestCase):
         report = self.report(outcome(DONBAS, "did_not_occur"), outcome(DONBAS, "occurred"))
         self.assertEqual(report["summary"]["resolved_forecast_count"], 1)
         self.assertEqual(report["summary"]["team_brier_score"], 0.1521)
+
+    def test_outcomes_recorded_after_as_of_are_ignored(self) -> None:
+        records = [
+            outcome(DONBAS, "occurred", "2026-10-01T00:00:00Z"),
+            outcome(DONBAS, "did_not_occur", "2026-12-27T00:00:00Z"),
+        ]
+        before = sf.current_outcomes(records, self.forecasts, sf.parse_time("2026-09-10T00:00:00Z"))
+        between = sf.current_outcomes(records, self.forecasts, sf.parse_time("2026-11-01T00:00:00Z"))
+        self.assertEqual(before, {})
+        self.assertEqual(between[DONBAS]["observed_outcome"], "occurred")
 
     def test_bad_outcomes_are_rejected(self) -> None:
         unmarked = outcome(VENEZUELA, "ambiguous")

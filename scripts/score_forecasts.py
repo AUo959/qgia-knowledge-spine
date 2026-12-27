@@ -107,15 +107,19 @@ def binary_value(outcome: Dict[str, Any]) -> Optional[int]:
     return value
 
 
-def current_outcomes(outcomes: List[Dict[str, Any]], forecasts: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
-    """Return the latest outcome per forecast; a later ledger line supersedes."""
+def current_outcomes(
+    outcomes: List[Dict[str, Any]], forecasts: Dict[str, Dict[str, Any]], as_of: datetime
+) -> Dict[str, Dict[str, Any]]:
+    """Return the outcome per forecast known at as_of; a later ledger line supersedes."""
     current: Dict[str, Dict[str, Any]] = {}
     for outcome in outcomes:
         forecast = forecasts.get(outcome["forecast_id"])
         if forecast is None:
             raise ScoringError("%s refers to an unknown forecast" % outcome["outcome_id"])
-        early = parse_time(outcome["resolved_at"]) < forecast["deadline"]
-        if early and outcome["observed_outcome"] == "did_not_occur":
+        resolved_at = parse_time(outcome["resolved_at"])
+        if resolved_at > as_of:
+            continue
+        if resolved_at < forecast["deadline"] and outcome["observed_outcome"] == "did_not_occur":
             raise ScoringError("%s says did_not_occur before the window closed" % outcome["outcome_id"])
         current[outcome["forecast_id"]] = outcome
     return current
@@ -253,7 +257,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = parser.parse_args(argv)
 
     forecasts = load_forecasts()
-    outcomes = current_outcomes(parse_jsonl(args.outcomes), forecasts)
+    outcomes = current_outcomes(parse_jsonl(args.outcomes), forecasts, args.as_of)
     if args.command == "due":
         overdue = due_forecasts(forecasts, outcomes, args.as_of)
         for forecast in overdue:
