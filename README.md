@@ -8,7 +8,9 @@
 
 ## Mission Overview
 
-This repository contains the systematic knowledge architecture and methodological backbone supporting QGIA's quantum-inspired geopolitical forecasting capabilities. It is the spine layer: methodology, cross-reference structure, and analytical backbone. The sibling `qgia-knowledge-library` repository remains the domain corpus layer. With 551 personnel, $2.847B annual budget, and 500TB daily intelligence processing, QGIA maintains 84.7% accuracy for 12-month forecasts with 127-day early warning lead times.
+This repository contains the systematic knowledge architecture and methodological backbone supporting QGIA's quantum-inspired geopolitical forecasting capabilities. It is the spine layer: methodology, cross-reference structure, and analytical backbone. The sibling `qgia-knowledge-library` repository remains the domain corpus layer.
+
+QGIA is a simulated institution in the Orion Station setting. Its staff, budget and processing figures describe that simulation, not a real agency. In the simulation it has 551 personnel, a $2.847B annual budget and 500TB of daily intelligence processing. Its forecasts concern real events, and their results so far are in the [Forecast Record](#forecast-record).
 
 The spine now also owns the bootstrap machine-readable closed-loop artifacts for
 forecast issuance, prior tracking, calibration reporting, and resolution policy.
@@ -106,7 +108,7 @@ Contains methodological frameworks and theoretical foundations. Specific threat 
 - **Version**: 1.0.0
 - **Last Updated**: February 15, 2026
 - **Review Cycle**: Quarterly with continuous updates from 500TB daily intelligence stream
-- **Validation**: 84.7% accuracy maintained across 12-month forecast horizon
+- **Validation**: No accuracy figure established; see the [Forecast Record](#forecast-record)
 
 ## Closed-Loop Artifacts
 
@@ -132,6 +134,21 @@ Outcomes are recorded in the library first. The scorer never edits a forecast.
 Current state: the first outcomes were adjudicated on 2026-12-27. The sample is
 far too small to support any accuracy claim or to rebase priors.
 
+## Forecast Record
+
+As of 2026-12-27, one forecast from this ledger has been scored (Donbas, Brier 0.1521) and one was ambiguous and left
+unscored (Venezuela). The four Iran regime forecasts issued on 2026-06-08 stay open until 2027-06-08.
+
+Four different Iran forecasts, about the course of the war, were scored by hand in the library's
+[June audit](https://github.com/AUo959/qgia-knowledge-library/blob/main/audits/prediction-audit-2026-06-15.md). Their
+mean Brier score was 0.247, where always saying 50% scores 0.25. They were first committed after at least three of the
+four outcomes were settled, so they are not evidence of skill.
+
+Earlier versions of this page stated 84.7% accuracy for 12-month forecasts and a 127-day warning lead time. The 84.7%
+figure has been here since the repository was created (2026-02-15). A later ORIONCORE specification attributes it
+to "721 predictions, 611 correct", but no record of those predictions has been found in the Aurora repositories, so its
+source is unknown.
+
 ## Contributing
 
 Senior Analysts within QGIA's Global Monitoring Division may submit updates through secure channels. All modifications require:
@@ -148,7 +165,7 @@ Classification: TS/SCI
 
 ---
 
-*"Probabilistic forecasts with quantified confidence - 127-day early warning capability"*
+*"Probabilistic forecasts with quantified confidence"*
 
 ---
 
